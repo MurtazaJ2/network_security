@@ -6,6 +6,8 @@ certifi
 pymongo[srv]
 scikit-learn
 mlflow
+psycopg2-binary
+setuptools==68.2.2
 pyaml
 dagshub
 fastapi
