@@ -1,31 +1,32 @@
 services:
+  postgres:
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
   api-server:
     environment:
       - MLFLOW_TRACKING_URI=http://mlflow:5000
       - PYTHONWARNINGS=ignore::DeprecationWarning
     volumes:
-      - ./mlruns:/usr/local/airflow/mlruns
+      - airflow_artifacts:/usr/local/airflow/artifacts
 
   scheduler:
     environment:
       - MLFLOW_TRACKING_URI=http://mlflow:5000
       - PYTHONWARNINGS=ignore::DeprecationWarning
     volumes:
-      - ./mlruns:/usr/local/airflow/mlruns
-
+      - airflow_artifacts:/usr/local/airflow/artifacts
   triggerer:
     environment:
       - MLFLOW_TRACKING_URI=http://mlflow:5000
       - PYTHONWARNINGS=ignore::DeprecationWarning
     volumes:
-      - ./mlruns:/usr/local/airflow/mlruns
-
+      - airflow_artifacts:/usr/local/airflow/artifacts
   dag-processor:
     environment:
       - MLFLOW_TRACKING_URI=http://mlflow:5000
       - PYTHONWARNINGS=ignore::DeprecationWarning
     volumes:
-      - ./mlruns:/usr/local/airflow/mlruns
+      - airflow_artifacts:/usr/local/airflow/artifacts
 
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.10.0
@@ -48,5 +49,6 @@ services:
       "
 networks:
   airflow:
-    external: true
-    name: network-security_962637_airflow
+
+volumes:
+  airflow_artifacts:

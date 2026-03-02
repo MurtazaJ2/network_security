@@ -1,0 +1,7 @@
+CREATE USER airflow WITH PASSWORD 'airflow';
+
+CREATE DATABASE airflow OWNER airflow;
+CREATE DATABASE mlflow OWNER airflow;
+
+GRANT ALL PRIVILEGES ON DATABASE airflow TO airflow;
+GRANT ALL PRIVILEGES ON DATABASE mlflow TO airflow;
